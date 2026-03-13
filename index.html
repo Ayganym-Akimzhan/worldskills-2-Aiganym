@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        font-size: 15px;
+        font-family: sans-serif;
+      }
+      nav {
+        display: flex;
+        width: 95%;
+        padding-left: 30px;
+        font-size: 20px;
+        justify-content: space-between;
+        background-color: white;
+      }
+      .page {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        background-color: rgb(244, 242, 242);
+        padding: 10px;
+        padding-top: 40px;
+      }
+      .grid {
+        display: grid;
+        width: 95%;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 60px;
+        height: auto;
+        padding: 20px;
+      }
+      span {
+        font-weight: bold;
+      }
+      .flag {
+        border-radius: 10px;
+        background-color: white;
+        object-fit: cover;
+        overflow: hidden;
+      }
+      .flag img {
+        width: 100%;
+
+        height: 200px;
+      }
+      .info {
+        padding: 15px;
+      }
+      input {
+        background-color: white;
+        padding: 10px;
+        border: none;
+        width: 300px;
+        height: 50px;
+        border-radius: 5px;
+        font-size: 20px;
+      }
+      .flag:hover {
+        filter: brightness(90%);
+      }
+      select {
+        background-color: white;
+        padding: 10px;
+        border: none;
+        width: 200px;
+        height: 70px;
+        font-size: 20px;
+        border-radius: 5px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        width: 95%;
+      }
+      .dark {
+        background-color: black;
+        color: white;
+      }
+      .dark .page {
+        background-color: black;
+      }
+      .dark input,
+      .dark select,
+      .dark .flag,
+      .dark nav {
+        background-color: rgb(27, 27, 27);
+        color: white;
+      }
+      @media screen and (max-width: 768px) {
+        .grid {
+          display: grid;
+          width: 95%;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 60px;
+          height: auto;
+          padding: 20px;
+        }
+      }
+      @media screen and (max-width: 450px) {
+        .grid {
+          display: grid;
+          width: 95%;
+          grid-template-columns: repeat(1, 1fr);
+          gap: 60px;
+          height: auto;
+          padding: 20px;
+        }
+        .top {
+          flex-direction: column;
+          gap: 30px;
+          justify-content: center;
+          align-items: center;
+        }
+        nav {
+          flex-direction: column;
+          gap: 30px;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+      .close {
+        width: 150px;
+        font-size: 20px;
+        height: 50px;
+      }
+      .appear {
+        margin-top: 50px;
+        margin-left: 50px;
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+      }
+      .con {
+        display: flex;
+        gap: 100px;
+      }
+      .title {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .tit1 {
+        display: flex;
+        flex-direction: column;
+      }
+      .a {
+        display: flex;
+        gap: 100px;
+      }
+      .n {
+        width: 500px;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dark"></div>
+    <nav>
+      <p style="font-weight: bold; font-size: 25px">Where in the world ?</p>
+
+      <p class="darkbtn">Dark mode</p>
+    </nav>
+
+    <div class="page">
+      <div class="top">
+        <input type="text" placeholder="Search for a country .." />
+
+        <select>
+          <option value="">All flags</option>
+          <option value="Africa">Africa</option>
+          <option value="America">America</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="Oceania">Oceania</option>
+        </select>
+      </div>
+      <div class="grid"></div>
+      <div class="ap"></div>
+    </div>
+    <script>
+      const URL = "./data.json";
+      const grid = document.querySelector(".grid");
+      const input = document.querySelector("input");
+      const select = document.querySelector("select");
+      const ap = document.querySelector(".ap");
+      async function addFlag() {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+
+        const value = input.value.toLowerCase().trim();
+        const option = select.value;
+
+        grid.innerHTML = ``;
+        for (let i = 0; i < data.length; i++) {
+          const name = data[i].name.toLowerCase().trim();
+          const region = data[i].region;
+          const matchedName = name.includes(value);
+          const matchedType = option === "" || region.includes(option);
+          if (matchedName && matchedType) {
+            const flag = document.createElement("div");
+            flag.innerHTML = `
+
+                   <div class="flag">
+                  <img src="${data[i].flags.png}">
+                  <div class="info">
+                  <h3>${data[i].name}</h3>
+                  <p><span>Population :</span> ${data[i].population}</p>
+                  <p><span>Region:</span> ${data[i].region}</p>
+                  <p><span>Capital :</span> ${data[i].capital}</p>
+        </div>
+
+                </div>
+
+                  `;
+
+            grid.appendChild(flag);
+
+            const appear = document.createElement("div");
+
+            appear.innerHTML = `    <div class="appear">
+        <a href=""> <button class="close">Back</button></a>
+          <img src="" />
+
+        <div class="con">
+          <div class="title">
+            <h2>${data[i].name}</h2>
+
+            <div class="a">
+                  <img class="n" src="${data[i].flags.png}">
+
+
+              <div class="tit1">
+                <p><span>Native Name :</span> ${data[i].population}</p>
+                <p><span> Population :</span> ${data[i].population}</p>
+                <p><span>Region:</span> ${data[i].region}</p>
+                <p><span>Sub region :</span> ${data[i].subregion}</p>
+                <p><span>Capital :</span> ${data[i].capital}</p>
+              </div>
+              <div class="tit2">
+                <p><span>Top level :</span> ${data[i].population}</p>
+                <p><span>Languages:</span> ${data[i].languages[0].name}</p>
+              </div>
+            </div>
+            <div class="b">
+              <p><span>Border Countries:</span> ${data[i].borders}</p>
+            </div>
+          </div>
+        </div>
+      </div>`;
+            flag.addEventListener("click", function () {
+              grid.style.display = "none";
+              ap.appendChild(appear);
+            });
+          }
+        }
+      }
+
+      input.addEventListener("input", addFlag);
+      select.addEventListener("change", addFlag);
+      addFlag();
+      const btn = document.querySelector(".darkbtn");
+      const dark = document.querySelector(".dark");
+      btn.addEventListener("click", function () {
+        document.body.classList.toggle("dark");
+      });
+    </script>
+  </body>
+</html>
